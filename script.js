@@ -106,12 +106,43 @@ function render(){
         for (let col = 0; col < w; col++) {
             let kletka=grid[row][col]
             let position={row,col}
+            let type =""
+            let label = 'free'
+            let text = ""
             if (matrix[row][col]==1){
                 // Уточняем что это стена
+                type='wall'
+                label = 'wall'
             }
             else if (visited[row][col]){
                 // отметить посещённой
+                type= 'visited'
+                label= 'visited'
+            }            
+            if (sameCell(position,current)){
+                // отметить посещённой
+                type= 'current'
+                label= 'current'
+                
+
             }
+            if (path.some(function(cell) {sameCell(cell, position)})) {
+                type = "path";
+                label = "path";
+            }
+            if (sameCell(position,START)){
+                // отметить посещённой
+                type= 'start'
+                label= 'start'
+            }
+            if (sameCell(position,STOP)){
+                // отметить посещённой
+                type= 'stop'
+                label= 'stop'
+                
+
+            }
+            kletka.classList.add(type)
         }
     }
 }
@@ -119,3 +150,11 @@ function render(){
 
 const matrix = createMatrix(0);
 createGrid(SIZE, SIZE);
+let step = document.querySelector('#step')
+let find = document.querySelector('#find')
+let reset = document.querySelector('#reset')
+let clear = document.querySelector('#clear')
+step.addEventListener('click',function(){
+    findStep()
+    render()
+})

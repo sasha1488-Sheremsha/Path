@@ -35,6 +35,15 @@ button{
 .start{
     background-color: aqua;
 }
-.finish{
+.stop{
     background-color: blueviolet;
+}
+.visited{
+    background-color: green;
+}
+.current{
+    background-color: blue;
+}
+.path{
+    background-color: yellow;
 }
