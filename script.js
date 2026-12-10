@@ -1,0 +1,121 @@
+let grid = document.querySelector("div");
+let color = "red";
+let SIZE = 10;
+let START = { row: 0, col: 0 };
+let STOP = { row: 9, col: 9 };
+let queue; //очередь, хранит клетки для посещения
+let head; // голова, обозначает где начало
+let visited; // посещено
+let previous; // предыдущий
+let current; // текущий
+let path; // путь
+let finished; // закончен ли поиск
+function createGrid(w, h) {
+    grid.style.gridTemplateColumns = `repeat(${w}, 1fr)`;
+    grid.style.gridTemplateRows = `repeat(${h}, 1fr)`;
+
+    for (let row = 0; row < h; row++) {
+        for (let col = 0; col < w; col++) {
+            let pixel = document.createElement("button");
+            pixel.classList.add("kletka");
+            pixel.id = `${row}-${col}`;
+
+            pixel.addEventListener("click", function () {
+                const position = { row, col };
+                if (color == pixel.style.backgroundColor) {
+                    pixel.style.backgroundColor = "rgb(240, 240, 240)";
+                    matrix[row][col] = 0;
+                } else {
+                    pixel.style.backgroundColor = color;
+                    matrix[row][col] = 1;
+                }
+                //  console.log(matrix)
+            });
+
+            grid.appendChild(pixel);
+        }
+    }
+}
+function createMatrix(value) {
+    return Array.from({ length: SIZE }, () => Array(SIZE).fill(value));
+}
+function sameCell(a, b) {
+    //он проверяет не пустая ли переменная и что координаты a и b совпадают
+    return a !== null && b !== null && a.row === b.row && a.col === b.col;
+}
+function resetSearch() {
+    queue = [START];
+    head = [0];
+    visited = createMatrix(false);
+    previous = createMatrix(null);
+    visited[START.row][START.col] = true;
+    current = null;
+    path = [(finished = false)];
+}
+function getNeighbours(row, col) {
+    // узнает соседей для клетки с координатами(ряд,колонка)
+    const directions = [
+        [-1, 0], // вверх
+        [1, 0], // вниз
+        [0, -1], // влево
+        [0, 1], // вправо
+    ];
+    const neighbors = [];
+    for (let [r, c] of directions) {
+        let nextRow = row + r;
+        let nextCol = col + c;
+        //   Проверяем что клетка не выходит за границы
+        const inside =
+            nextRow >= 0 && nextRow < SIZE && nextCol >= 0 && nextCol < SIZE;
+        if (!inside){
+            continue
+        
+        }
+        if (matrix[nextRow][nextCol]==1){
+            continue
+        }
+        neighbors.push({ row: nextRow, col: nextCol })
+    }
+    return neighbors
+}
+
+function findStep(){
+    if (finished){
+        return 
+    }
+    current = queue[head]
+    head+=1
+    if (sameCell(current,STOP)){
+        finished=true
+        return
+    }
+    let neighbors=getNeighbours(current.row,current.col)
+    for (let neighbor of neighbors){
+        let {row,col}=neighbor
+        if (visited[row][col]){
+            continue
+        }
+        visited[row][col]=true
+        previous[row][col]=current
+        queue.push(neighbor)
+    
+    }
+}
+function render(){
+    for (let row = 0; row < h; row++) {
+        for (let col = 0; col < w; col++) {
+            let kletka=grid[row][col]
+            let position={row,col}
+            if (matrix[row][col]==1){
+                // Уточняем что это стена
+            }
+            else if (visited[row][col]){
+                // отметить посещённой
+            }
+        }
+    }
+}
+
+
+const matrix = createMatrix(0);
+createGrid(SIZE, SIZE);

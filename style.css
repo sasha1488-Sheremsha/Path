@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+nav{    
+    display:flex;
+    justify-content: center;
+    margin-top: 10px;
+    gap: 10px;
+}
+div{
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    width: 400px;
+    height: 400px;
+}
+.kletka{
+    border: 1px solid gray;
+    border-radius: 4px;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: "Great Vibes", cursive;
+    font-size: 30px;
+}
+
+h1 {
+    text-align: center;
+
+}
+button{
+    font-family: "Great Vibes", cursive;
+    font-size: 30px;
+}
+.start{
+    background-color: aqua;
+}
+.finish{
+    background-color: blueviolet;
+}
