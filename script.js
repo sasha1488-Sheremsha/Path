@@ -31,7 +31,7 @@ function createGrid(w, h) {
                 }
                 //  console.log(matrix)
             });
-
+            gridList[row][col] = pixel
             grid.appendChild(pixel);
         }
     }
@@ -45,7 +45,7 @@ function sameCell(a, b) {
 }
 function resetSearch() {
     queue = [START];
-    head = [0];
+    head = 0;
     visited = createMatrix(false);
     previous = createMatrix(null);
     visited[START.row][START.col] = true;
@@ -84,6 +84,7 @@ function findStep(){
         return 
     }
     current = queue[head]
+    console.log(current)
     head+=1
     if (sameCell(current,STOP)){
         finished=true
@@ -102,10 +103,11 @@ function findStep(){
     }
 }
 function render(){
-    for (let row = 0; row < h; row++) {
-        for (let col = 0; col < w; col++) {
-            let kletka=grid[row][col]
+    for (let row = 0; row < SIZE; row++) {
+        for (let col = 0; col < SIZE; col++) {
+            let kletka=gridList[row][col]
             let position={row,col}
+            console.log(position)
             let type =""
             let label = 'free'
             let text = ""
@@ -120,40 +122,44 @@ function render(){
                 label= 'visited'
             }            
             if (sameCell(position,current)){
-                // отметить посещённой
+                // отметить текущую
                 type= 'current'
                 label= 'current'
                 
 
             }
             if (path.some(function(cell) {sameCell(cell, position)})) {
+                //отмечает то что клетка в пути
                 type = "path";
                 label = "path";
             }
             if (sameCell(position,START)){
-                // отметить посещённой
+                // отметить старт
                 type= 'start'
                 label= 'start'
             }
             if (sameCell(position,STOP)){
-                // отметить посещённой
+                // отметить конец
                 type= 'stop'
                 label= 'stop'
                 
 
             }
-            kletka.classList.add(type)
+            //kletka.classList.add(type)
+            kletka.className=`kletka ${type}`
         }
     }
 }
 
 
 const matrix = createMatrix(0);
+let gridList=createMatrix(null)
 createGrid(SIZE, SIZE);
 let step = document.querySelector('#step')
 let find = document.querySelector('#find')
 let reset = document.querySelector('#reset')
 let clear = document.querySelector('#clear')
+resetSearch()
 step.addEventListener('click',function(){
     findStep()
     render()
