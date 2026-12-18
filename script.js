@@ -22,13 +22,19 @@ function createGrid(w, h) {
 
             pixel.addEventListener("click", function () {
                 const position = { row, col };
-                if (color == pixel.style.backgroundColor) {
-                    pixel.style.backgroundColor = "rgb(240, 240, 240)";
-                    matrix[row][col] = 0;
-                } else {
-                    pixel.style.backgroundColor = color;
-                    matrix[row][col] = 1;
+                if (sameCell(position, START) || sameCell(position, STOP)) {
+                }else{
+                    if (color == pixel.style.backgroundColor) {
+                        pixel.style.backgroundColor = "rgb(240, 240, 240)";
+                        matrix[row][col] = 0;
+                    } else {
+                        pixel.style.backgroundColor = color;
+                        matrix[row][col] = 1;
+                    }
+                    resetSearch()                    
                 }
+
+
                 //  console.log(matrix)
             });
             gridList[row][col] = pixel
@@ -50,7 +56,9 @@ function resetSearch() {
     previous = createMatrix(null);
     visited[START.row][START.col] = true;
     current = null;
-    path = [(finished = false)];
+    path = [];
+    finished = false
+    render()
 }
 function getNeighbours(row, col) {
     // узнает соседей для клетки с координатами(ряд,колонка)
@@ -84,9 +92,10 @@ function findStep(){
         return 
     }
     current = queue[head]
-    console.log(current)
+    // console.log(current)
     head+=1
     if (sameCell(current,STOP)){
+        path = restore()
         finished=true
         return
     }
@@ -107,7 +116,7 @@ function render(){
         for (let col = 0; col < SIZE; col++) {
             let kletka=gridList[row][col]
             let position={row,col}
-            console.log(position)
+            //console.log(position)
             let type =""
             let label = 'free'
             let text = ""
@@ -150,8 +159,32 @@ function render(){
         }
     }
 }
+function searchPath(){
+    resetSearch()
+    while (!finished){
+        findStep()
+      
+    }
+    render()
+}
+function restore(){
+    let result = []
+    let kletka = STOP
 
-
+    while (kletka!=null){
+        result.push(kletka)
+        console.log(previous[kletka.row][kletka.col])
+        kletka - previous[kletka.row][kletka.col]
+        console.log(kletka)
+    }
+    return result.reverse()
+}
+function clearWalls(){
+    for (let row of matrix) {
+        row.fill(0);
+    }
+    resetSearch()
+}
 const matrix = createMatrix(0);
 let gridList=createMatrix(null)
 createGrid(SIZE, SIZE);
@@ -164,3 +197,6 @@ step.addEventListener('click',function(){
     findStep()
     render()
 })
+find.addEventListener('click',searchPath)
+clear.addEventListener('click',clearWalls)
+reset.addEventListener('click',resetSearch)
