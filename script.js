@@ -17,18 +17,19 @@ function createGrid(w, h) {
     for (let row = 0; row < h; row++) {
         for (let col = 0; col < w; col++) {
             let pixel = document.createElement("button");
-            pixel.classList.add("kletka");
+            pixel.className="kletka";
             pixel.id = `${row}-${col}`;
 
             pixel.addEventListener("click", function () {
                 const position = { row, col };
                 if (sameCell(position, START) || sameCell(position, STOP)) {
                 }else{
-                    if (color == pixel.style.backgroundColor) {
-                        pixel.style.backgroundColor = "rgb(240, 240, 240)";
+                    if (matrix[row][col] == 1) {
+                        // pixel.style.backgroundColor = "rgb(240, 240, 240)";
                         matrix[row][col] = 0;
+                        resetSearch()    
                     } else {
-                        pixel.style.backgroundColor = color;
+                        // pixel.style.backgroundColor = color;
                         matrix[row][col] = 1;
                     }
                     resetSearch()                    
@@ -91,6 +92,12 @@ function findStep(){
     if (finished){
         return 
     }
+    if (head >= queue.length){
+        finished=true
+        current=null
+        alert('ЛЭЭЭ стенки убери по братски!!!')
+        return
+    }
     current = queue[head]
     // console.log(current)
     head+=1
@@ -109,6 +116,11 @@ function findStep(){
         previous[row][col]=current
         queue.push(neighbor)
     
+    }
+    if (head >= queue.length){
+        finished=true
+        current=null
+        alert('ЛЭЭЭ стенки убери по братски!!!')
     }
 }
 function render(){
@@ -134,10 +146,10 @@ function render(){
                 // отметить текущую
                 type= 'current'
                 label= 'current'
-                
+
 
             }
-            if (path.some(function(cell) {sameCell(cell, position)})) {
+            if (path.some(function(cell) {return sameCell(cell, position)})) {
                 //отмечает то что клетка в пути
                 type = "path";
                 label = "path";
@@ -174,7 +186,7 @@ function restore(){
     while (kletka!=null){
         result.push(kletka)
         console.log(previous[kletka.row][kletka.col])
-        kletka - previous[kletka.row][kletka.col]
+        kletka = previous[kletka.row][kletka.col]
         console.log(kletka)
     }
     return result.reverse()
